@@ -858,7 +858,7 @@ card.setAttribute("tabindex","0");
 
 
 card.addEventListener("click",event=>{
-  if(event.target.closest("video,button,a")) return;
+  if(event.target.closest(vi"deo,button,a")) return;
   openListingDetail(row,category);
 });
 card.addEventListener("keydown",event=>{
@@ -879,7 +879,7 @@ async function loadListings(){
 
   const {data,error}=await supabaseClient
     .from("listings")
-    .select("id,title,description,price,condition,location,category_id,currency")
+    .select("id,title,description,price,condition,location,category_id,currency,seller_id")
     .limit(60);
 
   if(error){
@@ -887,7 +887,7 @@ async function loadListings(){
 
     const fallback=await supabaseClient
       .from("listings")
-      .select("id,title,description,price,condition,location,category_id")
+    .select("id,title,description,price,condition,location,category_id,seller_id")
       .limit(60);
 
     if(fallback.error){
