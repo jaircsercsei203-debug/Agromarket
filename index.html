@@ -858,7 +858,7 @@ card.setAttribute("tabindex","0");
 
 
 card.addEventListener("click",event=>{
-  if(event.target.closest(vi"deo,button,a")) return;
+  if(event.target.closest("video,button,a")) return;
   openListingDetail(row,category);
 });
 card.addEventListener("keydown",event=>{
