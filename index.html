@@ -761,15 +761,7 @@ async function startConversation(listing){
     gallery.appendChild(video);
   });
 
-  panel.append(
-    close,
-    categoryText,
-    title,
-    price,
-    details,
-    description,
-    gallery
-  );
+ const contactButton=document.createElement("button");
 
   modal.appendChild(panel);
   document.body.appendChild(modal);
