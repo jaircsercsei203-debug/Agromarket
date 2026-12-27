@@ -607,6 +607,51 @@
       if(text.match(/tractor|cosech|sembradora|fumigadora|maquina|máquina|implemento/))return categoryImage.machinery;
       return categoryImage.field;
     }
+    
+async function startConversation(listing){
+
+  if(!supabaseClient){
+    alert("No se pudo conectar con AGROMARKET.");
+    return;
+  }
+
+  if(!currentSession || !currentSession.user){
+    openAuth("login");
+    return;
+  }
+
+  if(!listing || !listing.id || !listing.seller_id){
+    alert("No se pudo identificar al vendedor.");
+    return;
+  }
+
+  if(listing.seller_id === currentSession.user.id){
+    alert("No podés iniciar una conversación con vos mismo.");
+    return;
+  }
+
+  try{
+
+    const {data,error}=await supabaseClient.rpc(
+      "create_or_get_conversation",
+      {
+        p_listing_id:listing.id
+      }
+    );
+
+    if(error) throw error;
+
+    alert("¡Conversación creada correctamente! ID: "+data);
+
+  }catch(error){
+
+    console.error("Error iniciando conversación:",error);
+
+    alert("No se pudo iniciar la conversación: "+error.message);
+
+  }
+}
+
   function openListingDetail(row, category){
 
   const oldModal=document.getElementById("listing-detail-modal");
